@@ -31,8 +31,19 @@ public class AgenceController {
     public void supprimerAgence(@PathVariable Long id){
         agenceService.supprimerAgence(id);
     }
+
     @PostMapping("/ajouterAgenceEtAffecterVehicules")
     public Agence ajouterAgenceEtAffecterVehicules(@RequestBody Agence agence){
         return agenceService.ajouterAgenceEtAffecterVehicules(agence);
+    }
+
+    @GetMapping("/agences/ville/{ville}")                           // 4
+    public List<Agence> parVille(@PathVariable String ville) {
+        return agenceService.rechercherParVille(ville);
+    }
+
+    @GetMapping("/agences/nom-se-termine")                          // 7
+    public List<Agence> nomSeTermine(@RequestParam String suffixe) {
+        return agenceService.rechercherNomSeTerminantPar(suffixe);
     }
 }

@@ -1,7 +1,7 @@
 package tn.esprit.autolocapi.service;
 
 import tn.esprit.autolocapi.domain.Maintenance;
-
+import java.time.LocalDate;
 import java.util.List;
 
 public interface IMaintenanceService {
@@ -10,4 +10,6 @@ public interface IMaintenanceService {
     Maintenance afficherMaintenanceById(Long id);
     List<Maintenance> afficherAllMaintenance();
     void supprimerMaintenance(Long id);
+
+    List<Maintenance> rechercherFinEntre(LocalDate debut, LocalDate fin);
 }

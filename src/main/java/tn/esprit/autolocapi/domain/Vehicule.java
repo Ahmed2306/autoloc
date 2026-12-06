@@ -1,5 +1,6 @@
 package tn.esprit.autolocapi.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -29,10 +30,11 @@ public class Vehicule {
     private BigDecimal tarifJournalier;
     @Enumerated(EnumType.STRING)
     private StatutVehicule statut;
-    @ManyToOne
-    @JoinColumn(name = "id_agence")
-    private Agence agence;
     @ManyToMany
     List<Equipement> equipements=new ArrayList<>();
+
+    @ManyToOne
+    @JsonIgnoreProperties("vehicules")
+    private Agence agence;
 
 }

@@ -4,7 +4,8 @@ import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autolocapi.domain.Maintenance;
 import tn.esprit.autolocapi.service.IMaintenanceService;
-
+import org.springframework.format.annotation.DateTimeFormat;
+import java.time.LocalDate;
 import java.util.List;
 
 @RestController
@@ -35,5 +36,12 @@ public class MaintenanceController {
     @DeleteMapping("/supprimerMaintenance/{id}")
     public void supprimerMaintenance(@PathVariable Long id) {
         maintenanceService.supprimerMaintenance(id);
+    }
+
+    @GetMapping("/maintenances/fin-entre")                          // 16
+    public List<Maintenance> finEntre(
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate debut,
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fin) {
+        return maintenanceService.rechercherFinEntre(debut, fin);
     }
 }

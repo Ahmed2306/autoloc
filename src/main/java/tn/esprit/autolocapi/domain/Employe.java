@@ -5,6 +5,7 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
 @Entity
 @Table(name="employe")
@@ -12,18 +13,19 @@ import lombok.Setter;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
+
 public class Employe {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long idEmploye;
 
-    private String nom;
+    private String nom; 
     private String prenom;
 
     @Enumerated(EnumType.STRING)
     private RoleEmploye role;
 
     @ManyToOne
-    @JoinColumn(name = "id_agence")
+    @JsonIgnoreProperties("vehicules")
     private Agence agence;
 }
